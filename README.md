@@ -1,113 +1,134 @@
-# 追光影视 · ZhuiguangDramaAI
+# 耀林AI影视
 
-> **从创意到短剧成片，AI 在本地桌面帮你走完全程。**  
-> *From idea to finished short drama — AI runs the workflow on your desktop.*
+> **同一套本地桌面客户端，两条独立业务：AI 短剧，以及新增的 AI 广告工作流。**
 
-桌面端 AI 短剧工作流客户端（Electron）。内置 **Seedance Skill OS** 与 **Grok Imagine** 框架，把立项、风格、剧本 / 分镜与图生视频收进同一套本地工作区。
+本仓库原名 `ZhuiguangDramaAI`（产品旧称「追光影视」），现已更名为 [`yaolin-AI-video-studio`](https://github.com/helty2024/yaolin-AI-video-studio)。旧地址会跳转到这里。
 
-[![Release](https://img.shields.io/github/v/release/helty2024/ZhuiguangDramaAI?style=flat-square&label=release)](https://github.com/helty2024/ZhuiguangDramaAI/releases/latest)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20arm64-blue?style=flat-square)](https://github.com/helty2024/ZhuiguangDramaAI/releases)
-[![Downloads](https://img.shields.io/github/downloads/helty2024/ZhuiguangDramaAI/total?style=flat-square)](https://github.com/helty2024/ZhuiguangDramaAI/releases)
-
----
-
-## 开发说明（服装资产管线）
-
-应用二进制仍仅通过 Releases 分发。仓库内 `dev/costume-pipeline/` 保存服装资产生成链路的**可维护源码模块与不付费回归测试**（详见该目录 `docs/BUILD.md`），用于防止便携热修在后续发版中丢失。
-
-## 预览
-
-<p align="center">
-  <img src="docs/screenshots/01-project-launchpad.png" alt="项目启动台 · 空状态" width="720" />
-  <br />
-  <em>项目启动台 — 从新建第一个短剧项目开始</em>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/02-style-presets.png" alt="设置 · 风格预设" width="720" />
-  <br />
-  <em>设置 · 风格预设 — 10 种视觉风格一键注入生成提示</em>
-</p>
+公开内容仍是 **说明文档 + [Releases](https://github.com/helty2024/yaolin-AI-video-studio/releases) 安装包**，不包含完整应用源码。下面的「当前开发进度」记录的是开发客户端 **耀林AI影视 3.0.19 DEV** 里已经落地的能力，**不是**一份新的正式安装包。
 
 ---
 
 ## 目录
 
-- [这是什么](#这是什么)
-- [当前版本亮点（v2.5.2）](#当前版本亮点v252)
-- [下载](#下载)
+- [当前开发进度：新增 AI 广告工作流](#当前开发进度新增-ai-广告工作流)
+- [两条业务怎么分开](#两条业务怎么分开)
+- [正式下载（安装包）](#正式下载安装包)
 - [安装](#安装)
-- [快速开始](#快速开始)
-- [应用内更新](#应用内更新)
-- [系统要求](#系统要求)
-- [版本历史](#版本历史)
+- [版本关系](#版本关系)
 - [常见问题](#常见问题)
 
 ---
 
-## 这是什么
+## 当前开发进度：新增 AI 广告工作流
 
-**追光影视（ZhuiguangDramaAI）** 是一款本地安装的短剧创作客户端：管理项目工作区、同步技能 / 框架模板，并接入视频与图像工作流（当前正式模板为 **seedance-2.0** 与 **grok-imagine-video-2.1**）。
+开发客户端窗口标题为 **耀林AI影视 3.0.19 DEV**。从 2026-12-03 起，在这个客户端里增量加入了独立的 AI 广告业务，没有另建第二个客户端，也没有把原短剧工作流改成广告工作流。
 
-本仓库公开内容为 **文档说明 + [Releases](https://github.com/helty2024/ZhuiguangDramaAI/releases) 安装包**，**不包含完整应用源码**。日常使用请直接下载发行包，无需自行编译。
+入口在首页「项目启动台」旁的 **「AI广告制作」**，进入后是广告项目中心。广告壳里可以返回短剧项目。
 
-### 它适合谁
+截至 2026-12-10，开发线上已经具备：
 
-| 你想… | 建议 |
-|------|------|
-| 在 Windows 上装当前正式版 | 下最新 [v2.5.2](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.2) |
-| 在 Apple Silicon Mac 上安装 | 下 [v2.5.1](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.1)（v2.5.2 未附带新的 Mac 包） |
-| 核对安装包是否被篡改 | 用下文给出的 SHA256，或同名 `.sha256` 文件（若该版本有附带） |
-| 跟版本说明 / 变更 | 看对应 Release 正文与本页「版本历史」 |
+| 能力 | 当前状态 |
+|------|----------|
+| 独立广告入口与广告项目 | 可创建、保存、重新打开 |
+| 数据隔离 | 广告库独立存放，不写入短剧库 |
+| 广告智能体注册 | 1 个总控 + 12 个专业智能体，共 13 个，均已注册 |
+| 工作流引擎 | 基于 DAG 的调度：顺序、并行、条件分支、人工审核、暂停 / 恢复 / 重试 / 取消、状态持久化、中断后不把任务标成成功 |
+| 工作流模板 | 六类广告模板已注册；另有一条最小真实闭环模板 |
+| 文本闭环 | 开发自测跑通：建项目 → 总导演选模板 → 商品分析 → 创意 → 人工审核 → 编剧并保存脚本。其中商品分析、创意、编剧为真实模型调用，不是模拟成功 |
+| 广告风格预设 | 设置里与短剧风格分开。广告侧内置 36 套，分六大类；可启用、停用、复制、编辑、自建 |
+| 设置 · Agent 配置 | 分成「短剧 Agent」和「广告 Agent · 13」。广告一侧为只读展示 |
+
+### 13 个广告智能体
+
+| ID | 名称 | 职责 | 当前实现 |
+|----|------|------|----------|
+| AD-A00 | 广告总导演 | 需求理解、任务规划、工作流调度 | 有文本能力 |
+| AD-A01 | 商品分析 | 商品特征、属性、卖点 | 有文本能力 |
+| AD-A02 | 市场营销 | 用户定位、营销目标、市场策略 | 已注册，生产级能力未实现 |
+| AD-A03 | 广告创意 | 创意概念、广告表现形式 | 有文本能力 |
+| AD-A04 | 广告编剧 | 广告脚本、文案、旁白 | 有文本能力 |
+| AD-A05 | 视觉美术 | 视觉风格、色彩、布光 | 已注册，生产级能力未实现 |
+| AD-A06 | 分镜导演 | 镜头规划、分镜设计 | 已注册，生产级能力未实现 |
+| AD-A07 | 广告资产 | 商品、品牌、人物及场景资产 | 已注册，生产级能力未实现 |
+| AD-A08 | 摄影运镜 | 摄影语言、镜头运动、生成提示词 | 已注册，生产级能力未实现 |
+| AD-A09 | 视频生成 | 视频模型路由及生成执行 | 已注册，生产级能力未实现 |
+| AD-A10 | 声音设计 | 配音、音乐、音效 | 已注册，生产级能力未实现 |
+| AD-A11 | 剪辑包装 | 剪辑、字幕、Logo、成片包装 | 已注册，生产级能力未实现 |
+| AD-A12 | 质量审核 | 商品、品牌、营销及成片质量 | 已注册，生产级能力未实现 |
+
+设置页上的统计与此一致：13 个已注册，4 个有文本能力，9 个仍未实现。广告 Agent 第一期只读，不能在该页编辑或保存。
+
+### 工作流模板
+
+| ID | 类型 | 状态 |
+|----|------|------|
+| AD-WF-001 | 品牌宣传广告 | 已注册，尚未具备完整生产能力 |
+| AD-WF-002 | 商品展示广告 | 已注册，尚未具备完整生产能力 |
+| AD-WF-003 | 电商带货广告 | 已注册，尚未具备完整生产能力 |
+| AD-WF-004 | 剧情创意广告 | 已注册，尚未具备完整生产能力 |
+| AD-WF-005 | CGI 创意广告 | 已注册，尚未具备完整生产能力 |
+| AD-WF-006 | 数字人口播广告 | 已注册，尚未具备完整生产能力 |
+| AD-WF-014 | 架构最小真实闭环 | 开发自测已用真实文本模型跑通到脚本保存 |
+
+### 还不能当成已经完成的部分
+
+- 视频生成、图像生成、音频、配音、剪辑包装、成片交付：未实现。未实现的能力不会返回模拟成功。
+- 六类广告模板都还不能完整生产成片。
+- 广告风格的「主风格 + 多维组合」、接入智能体分发、镜头级覆盖：尚未做。
+- 上述闭环和设置页结论里，有开发自测，也有测试侧对设置「Agent 配置」第一期的独立核验。这些都 **不是产品验收**，也不表示广告已经能拍成片。
+- GitHub 上 2026-11-25 发布的预发布 [v3.0.19-DEV](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v3.0.19-DEV) 早于广告工作流落地，**不包含**这套新增广告能力。
+
+更细的阶段说明见 [`docs/advertising-workflow-progress.md`](./docs/advertising-workflow-progress.md)。
 
 ---
 
-## 当前版本亮点（v2.5.2）
+## 两条业务怎么分开
 
-当前 GitHub Latest 正式版是 **v2.5.2**（2026-11-10，亚洲/上海），提供 Windows 安装包。本版在 v2.5.1 基线上包含：
+| | AI 短剧 | AI 广告工作流 |
+|--|---------|----------------|
+| 位置 | 原有短剧业务，继续保留 | 同一客户端内新增的独立业务 |
+| 入口 | 项目启动台、短剧项目 | 首页「AI广告制作」 |
+| 智能体 | 短剧四个工位：剧本改写、角色场景提取、分镜拆解、提示词 | 广告总导演加 12 个专业智能体 |
+| 数据 | 短剧库 | 独立广告库 |
+| 风格 | 设置 · 风格预设中的短剧风格 | 同一设置页的广告风格栏，36 套内置 |
 
-- **年龄保真**：明确身份设定（含年龄）不可被模型擅自改写；剧本或用户明确给出的年龄，可用于纠正错误库龄
-- **VCE P0**：统一视频路径解析，按真实文件是否存在标记状态，并修正「确认交接」的前置条件与中文提示
-- **能力边界（必读）**：VCE P0 **尚未实现自动镜头衔接闭环**。连续性面板用于辅助规划与人工确认；「确认交接」只表示本镜成片存在且已人工确认交接状态，**不等于**下一镜已自动生成，也不等于相邻镜头视觉衔接已经成功
-- **音频**：继承 2.5.x 音频资产管理（角色 / 对白参考 / 音效 / BGM，格式为 MP3 / WAV / M4A）。导出是合成后的音频素材包，**不是**完整音视频混流
-
-上一份双端正式安装版是 [v2.5.1](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.1)（Windows Setup + macOS arm64 DMG）。v2.5.2 **没有**新的 Mac 安装包，请不要把旧 Mac 包当成与本 Win 包功能完全对齐。
-
-另有预发布 [v3.0.19-DEV](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v3.0.19-DEV)（仅 asar，无安装包），供开发预览，**不是**当前正式安装版。
+开发客户端里，短剧侧当前启用的是 **seedance2.0 模型适配工作流**。`grok-imagine-video-2.1` 已从这套开发客户端中去除（开发自测，不是独立测试）。正式安装包 v2.5.2 的说明仍以对应 Release 为准，不要把开发线的这次去除直接套到已发布的安装包上。
 
 ---
 
-## 下载
+## 正式下载（安装包）
 
-**Windows 正式版：[v2.5.2](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.2)** · **macOS 正式版：[v2.5.1](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.1)** · 全部历史包见 [Releases](https://github.com/helty2024/ZhuiguangDramaAI/releases)
+GitHub Latest 正式版仍是 **v2.5.2**（2026-11-10，亚洲/上海），只有 Windows 安装包。广告工作流在开发客户端里，**没有**随这份正式安装包发布。
+
+**Windows 正式版：[v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2)** · **macOS 正式版：[v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1)** · 全部历史包见 [Releases](https://github.com/helty2024/yaolin-AI-video-studio/releases)
 
 ### Windows 10 / 11（x64）— v2.5.2
 
 | 文件 | 直链 |
 |------|------|
-| Setup 安装包 | [ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe](https://github.com/helty2024/ZhuiguangDramaAI/releases/download/v2.5.2/ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe) |
+| Setup 安装包 | [ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.5.2/ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe) |
 
 ```
 SHA256 (Setup.exe)
 37a5c7a56aea41160b07d0ad9e99cb436e254abe4b4d218ce0b27efefd5ff37e
 ```
 
-大小：154203748 字节。本版 Release 未另附 `.sha256` 文件，请用上面的哈希本地校验。
+大小：154203748 字节。
 
 ### macOS（Apple Silicon / arm64）— v2.5.1
 
-v2.5.2 未发布新的 Mac 包。当前可用的正式 Mac 安装包仍是 v2.5.1：
+v2.5.2 没有新的 Mac 安装包。当前可用的正式 Mac 安装包仍是 v2.5.1：
 
 | 文件 | 直链 |
 |------|------|
-| **推荐** DMG | [ZhuiguangDramaAI-2.5.1-macOS-arm64.dmg](https://github.com/helty2024/ZhuiguangDramaAI/releases/download/v2.5.1/ZhuiguangDramaAI-2.5.1-macOS-arm64.dmg) |
+| DMG | [ZhuiguangDramaAI-2.5.1-macOS-arm64.dmg](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.5.1/ZhuiguangDramaAI-2.5.1-macOS-arm64.dmg) |
 
 ```
 SHA256 (DMG)
 651d2e8f4cb5474ba4df7d6848a514fc9faf39add44d14703f178a714a715925
 ```
 
-> 以上均为 GitHub `releases/download/...` **真直链**（可被浏览器或客户端直接拉取，无需分享页）。
+安装包文件名仍保留 `ZhuiguangDramaAI`，这是当时的打包文件名，不是仓库现在的名字。
 
 ---
 
@@ -115,74 +136,30 @@ SHA256 (DMG)
 
 ### Windows（v2.5.2）
 
-1. 关闭正在运行的「追光影视」
-2. 运行 `ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe`（通常需管理员）
-3. 默认安装到 `C:\Program Files\ZhuiguangDramaAI`
-4. 若旧目录无合法安装标记导致无法覆盖：先在「应用和功能」卸载旧版，再装本版（勿直接手删 Program Files）
-5. Setup 与主程序目前 **未做代码签名**。Windows 可能提示「无法验证发布者」，这是未签名包的预期行为，不是安装包损坏。请先核对 SHA，再选择运行，不要关闭 Windows 安全防护
-
-PowerShell 校验示例：
-
-```powershell
-Get-FileHash .\ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe -Algorithm SHA256
-```
-
-> 安装包文件名是 2.5.2。包内部分 `package.json` 或安装标记仍可能残留 2.4.0 字样，这是已知的打包标识差异，不以该字样作为实际版本。
+1. 关闭正在运行的客户端。
+2. 运行 `ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe`（通常需管理员）。
+3. 默认安装到 `C:\Program Files\ZhuiguangDramaAI`。
+4. 若旧目录缺少合法安装标记、无法覆盖：先在「应用和功能」卸载旧版，再装本版。
+5. Setup 与主程序未做代码签名。Windows 可能提示无法验证发布者。先核对 SHA256，再决定是否运行，不要因此关闭系统安全防护。
 
 ### macOS（arm64，v2.5.1）
 
-1. 退出旧版 → 打开 DMG → 将 App 拖到「应用程序」
-2. 若 Gatekeeper 拦截：系统设置 → 隐私与安全性 → **仍要打开**
-3. 说明：当前包为 **adhoc 签名、未公证**；仅支持 **Apple Silicon**
+1. 退出旧版，打开 DMG，将 App 拖到「应用程序」。
+2. 若被拦截：系统设置 → 隐私与安全性 → 仍要打开。
+3. 当前包为临时签名、未公证，仅支持 Apple Silicon。
 
 ---
 
-## 快速开始
+## 版本关系
 
-1. 安装并启动「追光影视」
-2. 按客户端引导配置所需 API（具体表单项以应用内为准；**本 README 不代填密钥**）
-3. 在「项目启动台」新建短剧项目；升级后客户端会按模板版本同步 skills / frameworks
-4. 在「设置 → 风格预设」选用视觉风格；确认工作流为 **seedance-2.0** / **grok-imagine-video-2.1**（若仍看到已移除的旧框架名，多为本地 AppData 残留目录，删除对应 `frameworks` 子目录后刷新即可）
+| 名称 | 是什么 | 和广告工作流的关系 |
+|------|--------|---------------------|
+| [v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2) | 当前 GitHub Latest 正式版，仅 Windows Setup | 不含新增广告工作流 |
+| [v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1) | 上一份双端正式安装版，当前 Mac 请用此包 | 不含新增广告工作流 |
+| [v3.0.19-DEV](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v3.0.19-DEV) | 2026-11-25 预发布，仅 asar，无安装包 | 发布早于广告工作流，不含这套新增能力 |
+| 耀林AI影视 3.0.19 DEV（开发客户端） | 本地继续开发的同一开发线 | **新增 AI 广告工作流在这里** |
 
-> 视频 / 生图等能力按服务商计费。发布与打包过程**不会**替你代跑扣积分生成。
-
----
-
-## 应用内更新
-
-自 2.2 起，设置里的更新通道支持 **密码门 → 拉取 GitHub 安装包直链**。
-
-- 回退下载地址形态：`https://github.com/helty2024/ZhuiguangDramaAI/releases/download/<tag>/<file>`
-- 仓库现为 **Public**，匿名即可下载 Release 资产
-- 门禁密码以本机 `update-config.json` 中的 `update_download_password` 为准（勿把长期 `github_token` 打进公开包）
-
----
-
-## 系统要求
-
-| 平台 | 要求 |
-|------|------|
-| Windows | Windows 10 / 11，x64；当前正式安装版为 v2.5.2 |
-| macOS | Apple Silicon（arm64）；Intel 未提供本系列官方包；当前正式安装版为 v2.5.1 |
-| 网络 | 访问 GitHub Releases（更新 / 首次下载）；以及你配置的模型 / 视频 API |
-
----
-
-## 版本历史
-
-| Tag | 摘要 |
-|-----|------|
-| **[v2.5.2](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.2)** | 当前 Latest 正式版；Win Setup；年龄保真、VCE P0（尚未自动镜头衔接闭环） |
-| [v2.5.1](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.1) | 上一份双端正式版；Win Setup + macOS arm64 DMG；当前 Mac 请用此包 |
-| [v2.5.0](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.0) | 音频资产管理 P0–P2；Win + Mac |
-| [v2.4.1](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.4.1) | 模型配置 / 资产卡 / 小说体 / VCE 仅视频页；Win + Mac |
-| [v2.4.0](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.4.0) | Win Setup；VCE / 小说体提示词等 |
-| [v2.3.0](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.3.0) | Seedance Skill OS v6.7.0 + Higgs 补丁；Win + Mac |
-| 更早 | 见 [Releases](https://github.com/helty2024/ZhuiguangDramaAI/releases) |
-
-预发布：[v3.0.19-DEV](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v3.0.19-DEV)（仅 asar，不是正式安装版）。
-
-详细变更以各 Release 正文与附件 `RELEASE-NOTES-*.md` 为准。仓库内 [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) 是索引，**请勿当作完整 changelog**。
+仓库内 [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) 是发行索引，完整变更以各 Release 正文为准。
 
 ---
 
@@ -190,32 +167,24 @@ Get-FileHash .\ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe -Algorithm SHA256
 
 ### 本仓库有完整应用源码吗？
 
-**没有。** 本仓库公开的是 **README / 说明文档**、服装资产管线模块，以及 **Releases 安装包**，不提供完整客户端源码，也无法从本仓自行编译出完整应用。请使用 [Releases](https://github.com/helty2024/ZhuiguangDramaAI/releases) 中的官方安装包。
+没有。公开的是说明文档、服装资产管线模块，以及 Releases 安装包。无法从本仓自行编译出完整应用。
 
-### 为什么 Windows 是 2.5.2，Mac 还是 2.5.1？
+### 下载正式版，能用到广告工作流吗？
 
-v2.5.2 只发布了 Windows 安装包，没有新的 Mac 包。Mac 请继续使用 v2.5.1，不要把旧 Mac 包理解为与 v2.5.2 Windows 包功能完全一致。
+不能。广告工作流目前在开发客户端耀林AI影视 3.0.19 DEV 里，还没有作为正式安装包发布。
 
-### 下载很慢 / 被墙？
+### 广告已经能生成成片了吗？
 
-直链依赖 GitHub。可换网络、镜像，或把同一文件放到自有 CDN 后改客户端 `fallback_download_url`。
+还没有。已经跑通的是文本闭环：需求解析、商品分析、创意、人工审核、编剧和脚本保存。视频、图像、音频和剪辑仍未实现。
+
+### 仓库为什么改名了？
+
+仓库从 `ZhuiguangDramaAI` 更名为 `yaolin-AI-video-studio`，对应现在的产品名「耀林AI影视」。旧链接会跳转到新地址。
 
 ### Windows 提示无法验证发布者？
 
-本版 Setup 与主程序未做代码签名。核对 SHA 后可以继续运行，不要因此关闭系统安全防护。
-
-### Mac 提示「无法打开，因为无法验证开发者」？
-
-本版未公证。按系统提示在「隐私与安全性」中选择仍要打开，或右键 → 打开。
-
-### 设置里还能看到 grok-imagine-video-1.5？
-
-自 v2.3.0 起模板已移除该框架。若列表仍出现，通常是 `%APPDATA%\ZhuiguangDramaAI\workspace\frameworks\`（或 Mac 对应 Application Support）下的**旧目录残留**，删掉该文件夹后重开设置即可。
-
-### 安装时 Abort / 无法覆盖？
-
-多见于旧目录缺少合法安装标记。请先卸载旧「追光影视」，再装对应平台的当前正式版。
+本版 Setup 与主程序未做代码签名。核对 SHA 后可以继续，不要因此关闭系统安全防护。
 
 ---
 
-**追光影视 · ZhuiguangDramaAI** — Windows 下载 [v2.5.2](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.2) · macOS 下载 [v2.5.1](https://github.com/helty2024/ZhuiguangDramaAI/releases/tag/v2.5.1)
+**耀林AI影视** — 开发进度重点：新增 AI 广告工作流 · Windows 正式版 [v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2) · macOS 正式版 [v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1)
