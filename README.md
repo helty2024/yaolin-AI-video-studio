@@ -6,25 +6,26 @@
 
 ---
 
-## 先看清两个版本号
+## 先看清现在下载哪一版
 
-这两个数字不是同一个东西。请分开看：
+首页介绍的产品是追光影视，本机短剧客户端 **2.7.3**。GitHub 上现在的正式发布也是这一版，但两套安装包要分开看：
 
 | 你在哪里看到 | 版本 | 意思 |
 |---|---|---|
 | 本机客户端：设置 → 更新 | **当前版本 v2.7.3** | 这台电脑上正在用的追光影视 |
-| GitHub 的 Releases | **正式安装包 v2.5.2**（Windows） | 现在能从 GitHub 下载的正式 Windows 安装包 |
-| GitHub 的 Releases | **正式安装包 v2.5.1**（Mac） | 现在能从 GitHub 下载的正式 Mac 安装包。v2.5.2 没有另发 Mac 包 |
+| GitHub Latest | **[追光影视 v2.7.3](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.7.3)** | 2026-12-10 15:40（亚洲/上海）的正式发布。只有 Mac（Apple 芯片）DMG |
+| GitHub 的 Windows 安装包 | **[v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2)** | GitHub 上现在的 Windows 正式安装包 |
+| GitHub 的旧 Mac 安装包 | **[v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1)** | 还能下载。现在的 Mac 下载是 v2.7.3 |
 
-下面这张图是本机追光影视的「设置 → 更新」页。左上角软件名是「追光影视」。页面里写着 **当前版本 v2.7.3**，同时写着 **最新发布 · 追光影视 v2.5.2**。也就是说：电脑里已经是 2.7.3，GitHub 上能下载的正式包还停在 2.5.2。
+下面这张图是本机追光影视的「设置 → 更新」页，拍在 v2.7.3 发布之前。左上角软件名是「追光影视」。截图里写着 **当前版本 v2.7.3**，同时写着 **最新发布 · 追光影视 v2.5.2**。那是拍摄当时页面上的字。现在 GitHub 的最新正式发布已经是 [追光影视 v2.7.3](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.7.3)，目前只有 Mac 安装包。
 
 <p align="center">
-  <img src="docs/screenshots/03-update-current-v2.7.3.png" alt="追光影视设置里的更新页：当前版本 v2.7.3，GitHub 最新发布 v2.5.2" width="860" />
+  <img src="docs/screenshots/03-update-current-v2.7.3.png" alt="截图当时的追光影视更新页：当前版本 v2.7.3，页面上的最新发布写着 v2.5.2" width="860" />
   <br />
-  <em>设置 → 更新：当前版本 v2.7.3；GitHub 最新发布仍是追光影视 v2.5.2</em>
+  <em>截图当时的「设置 → 更新」：当前版本 v2.7.3，页面上的最新发布写着追光影视 v2.5.2。这张图拍在 2026-12-10 的 v2.7.3 发布之前。</em>
 </p>
 
-2.7.3 的 Windows 正式安装包在 2026-11-20 已经打好，交给测试人员用过，但当时**没有发到 GitHub**。现在这台办公机上，记录里的那个安装包路径已经找不到这份文件。所以本页介绍的是 2.7.3 这个客户端本身有什么，**不能**理解成 GitHub 上已经有 2.7.3 的下载。
+2026-11-20 打过一份 Windows 2.7.3 安装包，交给测试人员用过。这台办公机上已经找不到那份文件，所以这次发布页没有附上 Windows 安装包。现在 GitHub 上的 v2.7.3 是 Mac（Apple 芯片）DMG，按已经装好的 Mac 追光影视 2.7.3 重新打包，临时签名，没有公证。
 
 ---
 
@@ -50,7 +51,7 @@
 
 ## 2.7.3 有什么不一样
 
-2.7.3 仍然是追光影视的短剧客户端，接在 2.5 这条正式短剧线上。相对 GitHub 上的 2.5.2，后面这几版主要多了这些、也改了这些：
+2.7.3 仍然是追光影视的短剧客户端，接在 2.5 这条正式短剧线上。相对 v2.5.2，后面这几版主要多了这些、也改了这些：
 
 ### 1. 多了一种提示词写法：小说体（无时间轴）
 
@@ -86,11 +87,30 @@
 
 ## 下载
 
-GitHub 上现在能下载的正式安装包：
+GitHub 现在的正式发布是 **[追光影视 v2.7.3](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.7.3)**（2026-12-10 15:40，亚洲/上海）。它是 GitHub Latest，不是预发布。这一版只有 Mac（Apple 芯片）安装包。
 
-**Windows 正式版：[v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2)** · **macOS 正式版：[v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1)** · 全部历史包见 [Releases](https://github.com/helty2024/yaolin-AI-video-studio/releases)
+**Mac 现在下载：[v2.7.3](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.7.3)** · **Windows 正式版：[v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2)** · **更早的 Mac 包：[v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1)** · 全部历史包见 [Releases](https://github.com/helty2024/yaolin-AI-video-studio/releases)
+
+### macOS（Apple 芯片 / arm64）— v2.7.3
+
+这是现在的 Mac 下载。DMG 按本机已经装好的追光影视 2.7.3 重新打包，临时签名，没有公证。它是 Mac 安装包。以前那份 Windows 2.7.3 安装包没有找到，没有放进这一页。
+
+| 文件 | 直链 |
+|------|------|
+| DMG | [ZhuiguangDramaAI-2.7.3-macOS-arm64.dmg](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.7.3/ZhuiguangDramaAI-2.7.3-macOS-arm64.dmg) |
+| SHA256 文件 | [ZhuiguangDramaAI-2.7.3-macOS-arm64.dmg.sha256](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.7.3/ZhuiguangDramaAI-2.7.3-macOS-arm64.dmg.sha256) |
+| 本版说明 | [RELEASE-NOTES-v2.7.3.md](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.7.3/RELEASE-NOTES-v2.7.3.md) |
+
+```
+SHA256 (DMG)
+7a79156f6a30e8777f51d60472c1eae033d8bd6e8620c694873f68e715f0a168
+```
+
+大小：234474528 字节。
 
 ### Windows 10 / 11（x64）— v2.5.2
+
+GitHub 上的 Windows 正式安装包仍是 v2.5.2。v2.7.3 的发布页没有 Windows 安装包。
 
 | 文件 | 直链 |
 |------|------|
@@ -103,9 +123,9 @@ SHA256 (Setup.exe)
 
 大小：154203748 字节。
 
-### macOS（Apple Silicon / arm64）— v2.5.1
+### macOS（Apple 芯片 / arm64）— v2.5.1
 
-v2.5.2 没有新的 Mac 安装包。Mac 请用 v2.5.1：
+更早的 Mac 安装包还在。现在的 Mac 下载请用上面的 v2.7.3。
 
 | 文件 | 直链 |
 |------|------|
@@ -118,11 +138,15 @@ SHA256 (DMG)
 
 安装包文件名里的 `ZhuiguangDramaAI` 是打包时的文件名。
 
-**GitHub 上没有 2.7.3 的安装包。** 不要把上面的 2.5.2 或 2.5.1 当成 2.7.3。
-
 ---
 
 ## 安装
+
+### macOS（Apple 芯片，v2.7.3）
+
+1. 退出旧版，打开 DMG，把应用拖到「应用程序」。
+2. 如果系统拦截：到「系统设置 → 隐私与安全性」选择仍要打开。
+3. 这个包是临时签名、没有公证，只支持 Apple 芯片。
 
 ### Windows（v2.5.2）
 
@@ -132,21 +156,20 @@ SHA256 (DMG)
 4. 如果旧目录不能覆盖安装：先在「应用和功能」里卸载旧版，再安装这一版。
 5. 安装包没有做代码签名。Windows 可能提示无法验证发布者。先核对上面的 SHA256，再决定是否运行。不要因此关闭系统安全防护。
 
-### macOS（arm64，v2.5.1）
+### 更早的 Mac（v2.5.1）
 
-1. 退出旧版，打开 DMG，把应用拖到「应用程序」。
-2. 如果系统拦截：到「系统设置 → 隐私与安全性」选择仍要打开。
-3. 这个包是临时签名、没有公证，只支持 Apple Silicon。
+安装步骤和上面的 v2.7.3 一样。现在的 Mac 下载是 v2.7.3。v2.5.1 也是临时签名、没有公证，只支持 Apple 芯片。
 
 ---
 
 ## 版本对照
 
-| 版本 | 是什么 | 在不在 GitHub 上 |
-|------|--------|------------------|
-| **本机客户端 2.7.3** | 这台电脑上的追光影视。设置 → 更新页写着「当前版本 v2.7.3」 | 没有对应的 GitHub 安装包 |
-| [v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2) | GitHub 当前正式版，只有 Windows 安装包，2026-11-10 | 有 |
-| [v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1) | 上一份同时有 Windows 和 Mac 的正式安装版。Mac 请用这个 | 有 |
+| 版本 | 是什么 | 在 GitHub 上 |
+|------|--------|----------------|
+| **[v2.7.3](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.7.3)** | 现在的正式发布，标题「追光影视 v2.7.3」，2026-12-10 15:40（亚洲/上海）。只有 Mac（Apple 芯片）DMG | 是当前 Latest |
+| **本机客户端 2.7.3** | 这台电脑上的追光影视。截图里的更新页写着「当前版本 v2.7.3」 | Mac 安装包就是上面的 v2.7.3。Windows 没有 2.7.3 安装包 |
+| [v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2) | Windows 正式安装包，2026-11-10 | 有。Windows 请用这个 |
+| [v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1) | 更早的 Mac 正式安装包 | 有。现在的 Mac 下载是 v2.7.3 |
 | [v3.0.19-DEV](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v3.0.19-DEV) | 2026-11-25 的预发布，只有程序文件，没有安装包。不是正式安装版 | 有，但是预发布 |
 
 仓库里的 [`RELEASE_NOTES.md`](./RELEASE_NOTES.md) 是版本索引。每个版本改了什么，以对应的 Release 页面为准。
@@ -159,22 +182,22 @@ SHA256 (DMG)
 
 没有。公开的是说明文档、服装资产相关的模块，以及 Releases 里的安装包。不能从这里自己编译出完整客户端。
 
-### 为什么电脑里是 2.7.3，GitHub 下载却是 2.5.2？
+### 为什么 Windows 还是 2.5.2？
 
-因为 2.7.3 当时只做成了给测试人员的安装包，没有上传到 GitHub。本机客户端已经更新到 2.7.3，GitHub 上能下载的正式包仍是 Windows v2.5.2 和 Mac v2.5.1。
+v2.7.3 这一页只有 Mac 安装包。2026-11-20 打过的那份 Windows 2.7.3 安装包，这台办公机上已经找不到，所以没有上传。Windows 请用 v2.5.2。Mac 上的 v2.7.3 是按已经装好的 Mac 追光影视 2.7.3 重新打包的。
 
-### 为什么 Windows 是 2.5.2，Mac 还是 2.5.1？
+### Mac 应该下 v2.7.3 还是 v2.5.1？
 
-v2.5.2 只发了 Windows 安装包。Mac 请继续用 v2.5.1。不要把旧的 Mac 包理解成和 Windows 的 v2.5.2 功能完全一样。
+现在的 Mac 下载是 v2.7.3。v2.5.1 还留在 Releases 里，给需要旧包的人。
 
 ### Windows 提示无法验证发布者？
 
-安装包没有做代码签名。核对 SHA256 后可以继续，不要因此关闭系统安全防护。
+v2.5.2 的安装包没有做代码签名。核对 SHA256 后可以继续，不要因此关闭系统安全防护。
 
 ### Mac 提示无法验证开发者？
 
-这个包没有公证。按系统提示，在「隐私与安全性」里选择仍要打开，或者右键再打开。
+v2.7.3 的 Mac 包是临时签名，没有公证。按系统提示，在「隐私与安全性」里选择仍要打开，或者右键再打开。
 
 ---
 
-**追光影视** — 本机客户端 **2.7.3** · GitHub 正式下载 Windows [v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2) · macOS [v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1)
+**追光影视** — 短剧客户端 **2.7.3** · Mac 最新正式版 [v2.7.3](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.7.3) · Windows 正式版 [v2.5.2](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.2) · 更早的 Mac [v2.5.1](https://github.com/helty2024/yaolin-AI-video-studio/releases/tag/v2.5.1)
