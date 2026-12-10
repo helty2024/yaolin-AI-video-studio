@@ -2,8 +2,6 @@
 
 > **同一套本地桌面客户端，两条独立业务：AI 短剧，以及新增的 AI 广告工作流。**
 
-本仓库原名 `ZhuiguangDramaAI`（产品旧称「追光影视」），现已更名为 [`yaolin-AI-video-studio`](https://github.com/helty2024/yaolin-AI-video-studio)。旧地址会跳转到这里。
-
 公开内容仍是 **说明文档 + [Releases](https://github.com/helty2024/yaolin-AI-video-studio/releases) 安装包**，不包含完整应用源码。下面的「当前开发进度」记录的是开发客户端 **耀林AI影视 3.0.19 DEV** 里已经落地的能力，**不是**一份新的正式安装包。
 
 ---
@@ -106,7 +104,7 @@ GitHub Latest 正式版仍是 **v2.5.2**（2026-11-10，亚洲/上海），只�
 
 | 文件 | 直链 |
 |------|------|
-| Setup 安装包 | [ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.5.2/ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe) |
+| Setup 安装包 | [Windows 安装包（v2.5.2）](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.5.2/ZhuiguangDramaAI-2.5.2-Win10-11-x64-Setup.exe) |
 
 ```
 SHA256 (Setup.exe)
@@ -121,14 +119,12 @@ v2.5.2 没有新的 Mac 安装包。当前可用的正式 Mac 安装包仍是 v2
 
 | 文件 | 直链 |
 |------|------|
-| DMG | [ZhuiguangDramaAI-2.5.1-macOS-arm64.dmg](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.5.1/ZhuiguangDramaAI-2.5.1-macOS-arm64.dmg) |
+| DMG | [macOS 安装包（v2.5.1）](https://github.com/helty2024/yaolin-AI-video-studio/releases/download/v2.5.1/ZhuiguangDramaAI-2.5.1-macOS-arm64.dmg) |
 
 ```
 SHA256 (DMG)
 651d2e8f4cb5474ba4df7d6848a514fc9faf39add44d14703f178a714a715925
 ```
-
-安装包文件名仍保留 `ZhuiguangDramaAI`，这是当时的打包文件名，不是仓库现在的名字。
 
 ---
 
@@ -176,10 +172,6 @@ SHA256 (DMG)
 ### 广告已经能生成成片了吗？
 
 还没有。已经跑通的是文本闭环：需求解析、商品分析、创意、人工审核、编剧和脚本保存。视频、图像、音频和剪辑仍未实现。
-
-### 仓库为什么改名了？
-
-仓库从 `ZhuiguangDramaAI` 更名为 `yaolin-AI-video-studio`，对应现在的产品名「耀林AI影视」。旧链接会跳转到新地址。
 
 ### Windows 提示无法验证发布者？
 

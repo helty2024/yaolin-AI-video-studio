@@ -2,8 +2,6 @@
 
 > 最新发行说明以 GitHub Releases 为准，勿把本文件当作完整 changelog。
 
-仓库现名 [`yaolin-AI-video-studio`](https://github.com/helty2024/yaolin-AI-video-studio)，原名 `ZhuiguangDramaAI`。
-
 ## 开发进度（不是新的 Release）
 
 开发客户端 **耀林AI影视 3.0.19 DEV** 在 2026-12-03 之后新增了独立的 **AI 广告工作流**。这不是一份新的 GitHub 安装包。说明见 [README](./README.md) 和 [docs/advertising-workflow-progress.md](./docs/advertising-workflow-progress.md)。
