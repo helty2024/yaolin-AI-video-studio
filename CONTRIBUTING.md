@@ -8,13 +8,13 @@
 
 ## 问题反馈
 
-如需报告安装 / 运行问题，请开 [Issue](https://github.com/helty2024/ZhuiguangDramaAI/issues)，并尽量附上：
+如需报告安装 / 运行问题，请开 [Issue](https://github.com/helty2024/yaolin-AI-video-studio/issues)，并尽量附上：
 
 - 系统版本（Windows 10/11 或 macOS arm64）
 - 安装包文件名与 SHA256
 - 复现步骤（可附截图）
 
-客户端二进制仅通过 [Releases](https://github.com/helty2024/ZhuiguangDramaAI/releases) 分发；源码级改动不在本仓接受范围。
+客户端二进制仅通过 [Releases](https://github.com/helty2024/yaolin-AI-video-studio/releases) 分发；源码级改动不在本仓接受范围。
 
 ## 开发源码模块（服装资产）
 
